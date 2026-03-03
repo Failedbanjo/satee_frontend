@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 01/03/2026
- * descripción: Interfaz de usuario para solicitar la recuperación de contraseña.
+ * fecha: 03/03/2026
+ * descripción: Interfaz de usuario para solicitar la recuperación de contraseña. Diseño responsivo.
  */
 
 import { useState } from 'react';
@@ -38,7 +38,7 @@ const RecuperarPassword = () => {
     };
 
     return (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', padding: '20px', boxSizing: 'border-box' }}>
             <div className="modern-card" style={{ width: '100%', maxWidth: '400px', textAlign: 'center' }}>
                 <h2 style={{ color: '#0f172a', marginTop: 0 }}>Recuperar Acceso</h2>
                 <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '20px' }}>

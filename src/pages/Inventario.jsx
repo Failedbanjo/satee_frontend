@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 01/03/2026
- * descripción: Control de Inventario.
+ * fecha: 03/03/2026
+ * descripción: Control de Inventario. Diseño responsivo.
  */
 
 import { useState, useEffect } from 'react';
@@ -93,17 +93,19 @@ const Inventario = () => {
     }, []);
 
     return (
-        <div style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
-                <div>
-                    <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Control Maestro de Bodega</h2>
-                    <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de componentes y valorización de inventario.</p>
-                </div>
-                <div>
-                    <Link to="/dashboard" className="btn btn-secondary" style={{ marginRight: '16px' }}>Volver</Link>
-                    <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className={mostrarFormulario ? "btn btn-secondary" : "btn btn-primary"}>
-                        {mostrarFormulario ? 'Cancelar Operación' : 'Registrar Nuevo Componente'}
-                    </button>
+        <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+                    <div>
+                        <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Control Maestro de Bodega</h2>
+                        <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de componentes y valorización de inventario.</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                        <Link to="/dashboard" className="btn btn-secondary">Volver</Link>
+                        <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className={mostrarFormulario ? "btn btn-secondary" : "btn btn-primary"}>
+                            {mostrarFormulario ? 'Cancelar Operación' : 'Registrar Nuevo Componente'}
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -144,7 +146,7 @@ const Inventario = () => {
                                 <td style={{ fontWeight: '600', color: '#0f172a', fontSize: '1.05rem' }}>{item.nombre}</td>
                                 <td>{item.descripcion}</td>
                                 <td style={{ textAlign: 'center' }}>
-                                        <span style={{ padding: '6px 16px', borderRadius: '20px', fontSize: '0.9rem', fontWeight: '700', background: item.stock <= 5 ? '#fef3c7' : '#f1f5f9', color: item.stock <= 5 ? '#b45309' : '#475569' }}>
+                                        <span style={{ padding: '6px 16px', borderRadius: '20px', fontSize: '0.9rem', fontWeight: '700', background: item.stock <= 5 ? '#fef3c7' : '#f1f5f9', color: item.stock <= 5 ? '#b45309' : '#475569', display: 'inline-block' }}>
                                             {item.stock} uds.
                                         </span>
                                 </td>

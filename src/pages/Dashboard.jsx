@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 02/03/2026
- * descripción: Dashboard Administrativo.
+ * fecha: 03/03/2026
+ * descripción: Dashboard Administrativo. Diseño responsivo.
  */
 
 import { useNavigate, Link } from 'react-router-dom';
@@ -18,19 +18,16 @@ const Dashboard = () => {
     };
 
     const estilos = {
-        layout: { display: 'flex', minHeight: '100vh', overflowX: 'hidden' },
-        sidebar: { width: '280px', backgroundColor: '#0f172a', color: 'white', display: 'flex', flexDirection: 'column', flexShrink: 0 },
         sidebarHeader: { padding: '30px 20px', borderBottom: '1px solid #1e293b' },
         navItem: { display: 'block', padding: '16px 20px', color: '#cbd5e1', textDecoration: 'none', borderBottom: '1px solid #1e293b', transition: 'background 0.2s' },
-        mainContent: { flexGrow: 1, padding: '40px 60px', overflowY: 'auto' },
         header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', paddingBottom: '20px', borderBottom: '1px solid #e2e8f0' },
-        grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }
+        grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }
     };
 
     return (
-        <div style={estilos.layout}>
+        <div className="dashboard-layout">
             {/* Sidebar Fija */}
-            <div style={estilos.sidebar}>
+            <div className="sidebar-fija">
                 <div style={estilos.sidebarHeader}>
                     <h2 style={{ margin: 0, fontSize: '1.5rem', letterSpacing: '1px' }}>SATEE</h2>
                     <div style={{ marginTop: '10px', fontSize: '0.9rem', color: '#94a3b8' }}>
@@ -64,11 +61,11 @@ const Dashboard = () => {
             </div>
 
             {/* Contenido Principal */}
-            <div style={estilos.mainContent}>
+            <div className="main-content">
                 <div style={estilos.header}>
                     <div>
                         <h1 style={{ margin: 0, color: '#0f172a', fontSize: '2rem' }}>Panel de Control</h1>
-                        <span style={{ color: '#64748b' }}>Bienvenido al sistema ERP integrado</span>
+                        <span style={{ color: '#64748b' }}>Bienvenido al sistema SATEE</span>
                     </div>
                 </div>
 

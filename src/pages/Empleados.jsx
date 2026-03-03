@@ -1,8 +1,8 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 02/03/2026
+ * fecha: 03/03/2026
  * descripción: Módulo de Recursos Humanos.
- * Permite visualizar la contraseña al crear la cuenta de un nuevo empleado.
+ * Permite visualizar la contraseña al crear la cuenta de un nuevo empleado. Diseño responsivo.
  */
 
 import { useState, useEffect } from 'react';
@@ -102,17 +102,19 @@ const Empleados = () => {
     }, []);
 
     return (
-        <div style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
-                <div>
-                    <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Gestión de Personal</h2>
-                    <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Administración de nómina y accesos del sistema.</p>
-                </div>
-                <div>
-                    <Link to="/dashboard" className="btn btn-secondary" style={{ marginRight: '16px' }}>Volver al Panel</Link>
-                    <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className={mostrarFormulario ? "btn btn-secondary" : "btn btn-primary"}>
-                        {mostrarFormulario ? 'Cancelar Registro' : 'Contratar Personal'}
-                    </button>
+        <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+                    <div>
+                        <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Gestión de Personal</h2>
+                        <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Administración de nómina y accesos del sistema.</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                        <Link to="/dashboard" className="btn btn-secondary">Volver al Panel</Link>
+                        <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className={mostrarFormulario ? "btn btn-secondary" : "btn btn-primary"}>
+                            {mostrarFormulario ? 'Cancelar Registro' : 'Contratar Personal'}
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -145,7 +147,7 @@ const Empleados = () => {
                             <div className="form-group"><label className="form-label">Usuario (Sistema)</label><input required type="text" name="username" value={nuevoEmpleado.username} onChange={manejarCambio} className="form-input" /></div>
 
                             <div className="form-group">
-                                <label className="form-label">Contraseña Acceso</label>
+                                <label className="form-label">Contraseña Temporal</label>
                                 <div style={{ position: 'relative' }}>
                                     <input
                                         required
@@ -205,7 +207,7 @@ const Empleados = () => {
                                 </td>
                                 <td style={{ fontSize: '1rem', fontWeight: '500' }}>{u.username}</td>
                                 <td style={{ textAlign: 'center' }}>
-                                        <span style={{ padding: '6px 12px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: '600', background: u.estado === 'Activo' ? '#dcfce7' : '#f1f5f9', color: u.estado === 'Activo' ? '#166534' : '#64748b' }}>
+                                        <span style={{ padding: '6px 12px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: '600', background: u.estado === 'Activo' ? '#dcfce7' : '#f1f5f9', color: u.estado === 'Activo' ? '#166534' : '#64748b', display: 'inline-block' }}>
                                             {u.estado.toUpperCase()}
                                         </span>
                                 </td>
@@ -213,7 +215,7 @@ const Empleados = () => {
                                     {u.estado === 'Activo' && u.rol !== 'PROPIETARIO' ? (
                                         <button onClick={() => confirmarDespido(u.id, `${u.nombres} ${u.apellidos}`)} className="btn btn-danger-outline">Dar de baja</button>
                                     ) : (
-                                        <span style={{ fontSize: '0.9rem', color: '#94a3b8', fontStyle: 'italic' }}>{u.rol === 'PROPIETARIO' ? 'Acceso Sistema' : 'Inhabilitado'}</span>
+                                        <span style={{ fontSize: '0.9rem', color: '#94a3b8', fontStyle: 'italic', display: 'inline-block' }}>{u.rol === 'PROPIETARIO' ? 'Acceso Sistema' : 'Inhabilitado'}</span>
                                     )}
                                 </td>
                             </tr>

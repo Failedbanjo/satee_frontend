@@ -1,8 +1,8 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 02/03/2026
+ * fecha: 03/03/2026
  * descripción: Módulo de Seguridad Interno.
- * Incluye la función de mostrar/ocultar contraseñas al actualizarlas.
+ * Incluye la función de mostrar/ocultar contraseñas al actualizarlas y diseño responsivo para móviles.
  */
 
 import { useState } from 'react';
@@ -55,7 +55,7 @@ const CambiarPassword = () => {
     const btnOjoEstilo = { position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', fontWeight: '600', color: '#64748b' };
 
     return (
-        <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', boxSizing: 'border-box' }}>
             <div className="modern-card" style={{ width: '100%', maxWidth: '500px' }}>
                 <div style={{ textAlign: 'center', marginBottom: '40px', borderBottom: '1px solid #f1f5f9', paddingBottom: '20px' }}>
                     <h2 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '1.8rem' }}>Seguridad de Cuenta</h2>

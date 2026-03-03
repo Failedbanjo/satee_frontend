@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 01/03/2026
- * descripción: Módulo de Recepción.
+ * fecha: 03/03/2026
+ * descripción: Módulo de Recepción. Diseño responsivo.
  */
 
 import { useState } from 'react';
@@ -50,11 +50,10 @@ const RegistroEquipo = () => {
     };
 
     return (
-        <div style={{ padding: '40px', maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto', boxSizing: 'border-box' }}>
             <div className="modern-card">
                 <div style={{ marginBottom: '40px', textAlign: 'center' }}>
-                    <h2 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '2rem' }}>Apertura de Orden de Trabajo</h2>
-                    <p style={{ color: '#64748b', margin: 0, fontSize: '1.1rem' }}>Fase inicial: Recepción de dispositivo e identificación del cliente</p>
+                    <h2 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '2rem' }}>Registro de Equipo</h2>
                 </div>
 
                 <form onSubmit={manejarEnvio}>
@@ -66,17 +65,17 @@ const RegistroEquipo = () => {
                         <div className="form-group"><label className="form-label">Teléfono de Contacto</label><input type="text" name="telefonoCliente" onChange={manejarCambio} required className="form-input" /></div>
                     </div>
 
-                    <h4 style={{ color: '#0f172a', margin: '30px 0 24px 0', fontSize: '1.3rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px' }}>2. Especificaciones del Hardware</h4>
+                    <h4 style={{ color: '#0f172a', margin: '30px 0 24px 0', fontSize: '1.3rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px' }}>2. Especificaciones del Equipo</h4>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-                        <div className="form-group"><label className="form-label">Categoría (Ej. Laptop, PC, Servidor)</label><input type="text" name="tipoEquipo" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Categoría</label><input type="text" name="tipoEquipo" onChange={manejarCambio} required className="form-input" /></div>
                         <div className="form-group"><label className="form-label">Fabricante / Marca</label><input type="text" name="marca" onChange={manejarCambio} required className="form-input" /></div>
-                        <div className="form-group"><label className="form-label">Modelo Específico</label><input type="text" name="modelo" onChange={manejarCambio} required className="form-input" /></div>
-                        <div className="form-group"><label className="form-label">Número de Serie (SN) / Service Tag</label><input type="text" name="serie" onChange={manejarCambio} className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Modelo</label><input type="text" name="modelo" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Número de Serie (SN)</label><input type="text" name="serie" onChange={manejarCambio} className="form-input" /></div>
                     </div>
 
                     <h4 style={{ color: '#0f172a', margin: '30px 0 24px 0', fontSize: '1.3rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px' }}>3. Diagnóstico Inicial</h4>
                     <div className="form-group">
-                        <label className="form-label">Anomalía Detectada / Razón de Ingreso (Detalle proporcionado por el cliente)</label>
+                        <label className="form-label">Detalle proporcionado por el cliente</label>
                         <textarea name="problemaReportado" rows="4" onChange={manejarCambio} required className="form-input"></textarea>
                     </div>
 

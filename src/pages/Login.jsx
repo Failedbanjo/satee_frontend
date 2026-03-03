@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 02/03/2026
- * descripción: Acceso de Autenticación.
+ * fecha: 03/03/2026
+ * descripción: Acceso de Autenticación. Diseño responsivo.
  */
 
 import { useState } from 'react';
@@ -43,18 +43,18 @@ const Login = () => {
     const togglePassword = () => setMostrarPassword(!mostrarPassword);
 
     return (
-        <div style={{ display: 'flex', height: '100vh', width: '100%' }}>
-            <div style={{ flex: 1, backgroundColor: '#0f172a', color: 'white', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '40px' }}>
-                <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', letterSpacing: '2px', fontWeight: '700' }}>SATEE ERP</h1>
+        <div className="login-layout">
+            <div className="login-left">
+                <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', letterSpacing: '2px', fontWeight: '700' }}>SATEE</h1>
                 <p style={{ fontSize: '1.2rem', color: '#94a3b8', textAlign: 'center', maxWidth: '450px', lineHeight: '1.6' }}>
                     Sistema Integrado de Administración Técnica y Operativa.
                 </p>
             </div>
 
-            <div style={{ flex: 1, backgroundColor: '#ffffff', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '40px' }}>
+            <div className="login-right">
                 <div style={{ width: '100%', maxWidth: '420px' }}>
                     <h2 style={{ color: '#0f172a', marginBottom: '10px', fontSize: '2rem', fontWeight: '700' }}>Iniciar Sesión</h2>
-                    <p style={{ color: '#64748b', marginBottom: '40px', fontSize: '1.05rem' }}>Ingrese sus credenciales de acceso institucional.</p>
+                    <p style={{ color: '#64748b', marginBottom: '40px', fontSize: '1.05rem' }}>Ingrese sus credenciales.</p>
 
                     <form onSubmit={manejarLogin}>
                         <div className="form-group">

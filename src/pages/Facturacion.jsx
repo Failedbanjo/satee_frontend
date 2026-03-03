@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 01/03/2026
- * descripción: Módulo de Facturación y Cobros.
+ * fecha: 03/03/2026
+ * descripción: Módulo de Facturación y Cobros. Diseño responsivo.
  * Incluye cálculo de IVA (15%), impresión y envío de comprobantes por correo.
  */
 
@@ -90,8 +90,8 @@ const Facturacion = () => {
             `,
             showCancelButton: true,
             showDenyButton: true,
-            confirmButtonText: '🖨️ Imprimir Factura',
-            denyButtonText: '📧 Enviar Correo',
+            confirmButtonText: 'Imprimir Factura',
+            denyButtonText: 'Enviar Correo',
             cancelButtonText: 'Cancelar',
             confirmButtonColor: '#2563eb',
             denyButtonColor: '#059669',
@@ -131,18 +131,20 @@ const Facturacion = () => {
     };
 
     return (
-        <div style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
-                <div>
-                    <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Módulo de Cobros y Facturación</h2>
-                    <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de equipos reparados listos para entrega al cliente.</p>
+        <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+                    <div>
+                        <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Módulo de Cobros y Facturación</h2>
+                        <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de equipos reparados listos para entrega al cliente.</p>
+                    </div>
+                    <Link to="/dashboard" className="btn btn-secondary">Volver al Panel</Link>
                 </div>
-                <Link to="/dashboard" className="btn btn-secondary">Volver al Panel</Link>
             </div>
 
             {/* Barra de búsqueda para administradores (o técnicos para localizar tickets) */}
             <div className="modern-card" style={{ marginBottom: '30px' }}>
-                <form onSubmit={manejarBusqueda} style={{ display: 'flex', gap: '16px', maxWidth: '800px' }}>
+                <form onSubmit={manejarBusqueda} style={{ display: 'flex', gap: '16px', maxWidth: '800px', flexWrap: 'wrap' }}>
                     <input
                         type="text"
                         placeholder="Buscar por cédula o apellido del cliente..."
