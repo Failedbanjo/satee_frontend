@@ -26,7 +26,6 @@ const Dashboard = () => {
 
     return (
         <div className="dashboard-layout">
-            {/* Sidebar Fija */}
             <div className="sidebar-fija">
                 <div style={estilos.sidebarHeader}>
                     <h2 style={{ margin: 0, fontSize: '1.5rem', letterSpacing: '1px' }}>SATEE</h2>
@@ -60,7 +59,6 @@ const Dashboard = () => {
                 </div>
             </div>
 
-            {/* Contenido Principal */}
             <div className="main-content">
                 <div style={estilos.header}>
                     <div>

@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Acceso de Autenticación con manejo de errores persistente.
+ * descripción: Acceso de Autenticación con manejo de errores persistente y JWT. Diseño responsivo.
  */
 
 import { useState } from 'react';
@@ -20,21 +20,16 @@ const Login = () => {
         e.preventDefault();
         setCargando(true);
         try {
-            // Realizamos la petición usando el cliente Axios
             const respuesta = await api.post('/auth/login', { username, password });
-
             const datos = respuesta.data;
 
-            // Guardamos los datos de sesión
             localStorage.setItem('token', datos.token);
             localStorage.setItem('usuarioLogueado', datos.username);
             localStorage.setItem('rolUsuario', datos.rol);
 
             navigate('/dashboard');
         } catch (error) {
-            // Ahora este mensaje sí se mostrará sin que la página se refresque
             const mensajeError = error.response?.data?.error || 'Credenciales incorrectas o servidor no disponible.';
-
             Swal.fire({
                 icon: 'error',
                 title: 'Acceso Denegado',
@@ -51,7 +46,7 @@ const Login = () => {
     return (
         <div className="login-layout">
             <div className="login-left">
-                <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', letterSpacing: '2px', fontWeight: '700' }}>SATEE</h1>
+                <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', letterSpacing: '2px', fontWeight: '700' }}>SATEE ERP</h1>
                 <p style={{ fontSize: '1.2rem', color: '#94a3b8', textAlign: 'center', maxWidth: '450px', lineHeight: '1.6' }}>
                     Sistema Integrado de Administración Técnica y Operativa.
                 </p>
@@ -60,18 +55,12 @@ const Login = () => {
             <div className="login-right">
                 <div style={{ width: '100%', maxWidth: '420px' }}>
                     <h2 style={{ color: '#0f172a', marginBottom: '10px', fontSize: '2rem', fontWeight: '700' }}>Iniciar Sesión</h2>
-                    <p style={{ color: '#64748b', marginBottom: '40px', fontSize: '1.05rem' }}>Ingrese sus credenciales.</p>
+                    <p style={{ color: '#64748b', marginBottom: '40px', fontSize: '1.05rem' }}>Ingrese sus credenciales de acceso institucional.</p>
 
                     <form onSubmit={manejarLogin}>
                         <div className="form-group">
                             <label className="form-label">Nombre de Usuario</label>
-                            <input
-                                type="text"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                required
-                                className="form-input"
-                            />
+                            <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required className="form-input" />
                         </div>
                         <div className="form-group" style={{ marginBottom: '40px' }}>
                             <label className="form-label">Contraseña</label>
@@ -87,40 +76,14 @@ const Login = () => {
                                 <button
                                     type="button"
                                     onClick={togglePassword}
-                                    style={{
-                                        position: 'absolute',
-                                        right: '10px',
-                                        top: '50%',
-                                        transform: 'translateY(-50%)',
-                                        background: 'none',
-                                        border: 'none',
-                                        cursor: 'pointer',
-                                        fontSize: '0.85rem',
-                                        fontWeight: '600',
-                                        color: '#64748b'
-                                    }}
+                                    style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', fontWeight: '600', color: '#64748b' }}
                                 >
                                     {mostrarPassword ? 'Ocultar' : 'Ver'}
                                 </button>
                             </div>
                         </div>
 
-                        <button
-                            type="submit"
-                            disabled={cargando}
-                            className="btn btn-primary"
-                            style={{
-                                width: '100%',
-                                padding: '16px',
-                                fontSize: '1.1rem',
-                                backgroundColor: cargando ? '#94a3b8' : '#2563eb',
-                                cursor: cargando ? 'not-allowed' : 'pointer',
-                                border: 'none',
-                                borderRadius: '8px',
-                                color: 'white',
-                                fontWeight: 'bold'
-                            }}
-                        >
+                        <button type="submit" disabled={cargando} className="btn btn-primary" style={{ width: '100%', padding: '16px', fontSize: '1.1rem', backgroundColor: cargando ? '#94a3b8' : '#2563eb', cursor: cargando ? 'not-allowed' : 'pointer' }}>
                             {cargando ? 'Verificando datos...' : 'Acceder al Sistema'}
                         </button>
 

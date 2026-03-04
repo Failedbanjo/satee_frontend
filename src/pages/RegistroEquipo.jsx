@@ -1,11 +1,11 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Registro de Equipos con validación de cédula ecuatoriana.
+ * descripción: Registro de Equipos con validación de cédula ecuatoriana. Diseño responsivo.
  */
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import api from '../services/api';
 
@@ -17,35 +17,63 @@ const RegistroEquipo = () => {
         tecnicoAsignado: localStorage.getItem('usuarioLogueado') || ''
     });
 
+    const manejarCambio = (e) => {
+        const { name, value } = e.target;
+        setEquipo({ ...equipo, [name]: value });
+    };
+
     const manejarEnvio = async (e) => {
         e.preventDefault();
         try {
             await api.post('/equipos', equipo);
-            Swal.fire('Éxito', 'Orden de trabajo generada correctamente.', 'success');
-            navigate('/reparaciones?modo=personal');
+            Swal.fire({
+                title: 'Registro Procesado',
+                text: 'La orden de trabajo ha sido generada exitosamente en el sistema.',
+                icon: 'success',
+                confirmButtonColor: '#2563eb',
+                confirmButtonText: 'Continuar a Panel'
+            }).then(() => {
+                navigate('/reparaciones?modo=personal');
+            });
         } catch (error) {
-            // Aquí capturamos el error de ValidadorCedula o Serie Duplicada del DAO
             const errorMsg = error.response?.data?.error || 'Error al procesar ingreso.';
             Swal.fire('Error de Validación', errorMsg, 'error');
         }
     };
 
     return (
-        <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto' }}>
+        <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto', boxSizing: 'border-box' }}>
             <div className="modern-card">
-                <h2>Registro de Orden Técnica</h2>
+                <div style={{ marginBottom: '40px', textAlign: 'center' }}>
+                    <h2 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '2rem' }}>Registro de Orden Técnica</h2>
+                    <p style={{ color: '#64748b', margin: 0, fontSize: '1.1rem' }}>Fase inicial: Recepción de dispositivo e identificación del cliente</p>
+                </div>
+
                 <form onSubmit={manejarEnvio}>
-                    {/* Campos de Cliente */}
-                    <input name="nombresCliente" placeholder="Nombres" onChange={e => setEquipo({...equipo, nombresCliente: e.target.value})} required className="form-input" />
-                    <input name="cedulaCliente" placeholder="Cédula (10 dígitos)" onChange={e => setEquipo({...equipo, cedulaCliente: e.target.value})} maxLength="10" required className="form-input" />
+                    <h4 style={{ color: '#0f172a', margin: '0 0 24px 0', fontSize: '1.3rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px' }}>1. Información del Cliente</h4>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+                        <div className="form-group"><label className="form-label">Nombres Completos</label><input type="text" name="nombresCliente" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Apellidos Completos</label><input type="text" name="apellidosCliente" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Documento (CI/RUC)</label><input type="text" name="cedulaCliente" onChange={manejarCambio} required maxLength="10" className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Teléfono de Contacto</label><input type="text" name="telefonoCliente" onChange={manejarCambio} required className="form-input" /></div>
+                    </div>
 
-                    {/* Campos de Equipo */}
-                    <input name="marca" placeholder="Marca" onChange={e => setEquipo({...equipo, marca: e.target.value})} required className="form-input" />
-                    <input name="serie" placeholder="S/N (Único)" onChange={e => setEquipo({...equipo, serie: e.target.value})} required className="form-input" />
+                    <h4 style={{ color: '#0f172a', margin: '30px 0 24px 0', fontSize: '1.3rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px' }}>2. Especificaciones del Equipo</h4>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+                        <div className="form-group"><label className="form-label">Categoría</label><input type="text" name="tipoEquipo" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Fabricante / Marca</label><input type="text" name="marca" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Modelo</label><input type="text" name="modelo" onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Número de Serie (SN)</label><input type="text" name="serie" onChange={manejarCambio} className="form-input" /></div>
+                    </div>
 
-                    <textarea name="problemaReportado" placeholder="Falla detectada" onChange={e => setEquipo({...equipo, problemaReportado: e.target.value})} required className="form-input" />
+                    <h4 style={{ color: '#0f172a', margin: '30px 0 24px 0', fontSize: '1.3rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '12px' }}>3. Diagnóstico Inicial</h4>
+                    <div className="form-group">
+                        <label className="form-label">Falla detectada por el cliente</label>
+                        <textarea name="problemaReportado" rows="4" onChange={manejarCambio} required className="form-input"></textarea>
+                    </div>
 
-                    <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>Ingresar Equipo</button>
+                    <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '14px', fontSize: '1.05rem', marginTop: '20px' }}>Ingresar Equipo</button>
+                    <Link to="/dashboard" style={{ display: 'block', textAlign: 'center', marginTop: '24px', color: '#64748b', textDecoration: 'none', fontWeight: '500' }}>Descartar y Volver</Link>
                 </form>
             </div>
         </div>

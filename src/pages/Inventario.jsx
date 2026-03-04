@@ -1,7 +1,7 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Control de Inventario blindado con JWT y validaciones de margen.
+ * descripción: Control de Inventario blindado con JWT y validaciones de margen. Diseño responsivo.
  */
 
 import { useState, useEffect } from 'react';
@@ -13,6 +13,7 @@ const Inventario = () => {
     const [repuestos, setRepuestos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
+
     const [nuevoRepuesto, setNuevoRepuesto] = useState({
         nombreRepuesto: '', proveedor: '', precioProveedor: 0, precioPublico: 0
     });
@@ -38,7 +39,6 @@ const Inventario = () => {
             cargarInventario();
             setNuevoRepuesto({ nombreRepuesto: '', proveedor: '', precioProveedor: 0, precioPublico: 0 });
         } catch (error) {
-            // Captura el mensaje del DAO (ej: "Precio público debe ser mayor al de costo")
             const msg = error.response?.data?.error || 'Error al guardar';
             Swal.fire('Validación', msg, 'warning');
         }
@@ -50,7 +50,9 @@ const Inventario = () => {
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#dc2626',
-            confirmButtonText: 'Eliminar'
+            cancelButtonColor: '#cbd5e1',
+            confirmButtonText: 'Eliminar',
+            cancelButtonText: 'Cancelar'
         });
 
         if (confirmar.isConfirmed) {
@@ -74,44 +76,71 @@ const Inventario = () => {
     }, []);
 
     return (
-        <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto' }}>
-            {/* Header y Botones se mantienen igual */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '40px' }}>
-                <h2 style={{ color: '#0f172a' }}>Maestro de Bodega SATEE</h2>
-                <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className="btn btn-primary">
-                    {mostrarFormulario ? 'Cancelar' : 'Nuevo Repuesto'}
-                </button>
+        <div style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto', boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px', borderBottom: '1px solid #e2e8f0', paddingBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+                    <div>
+                        <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Maestro de Bodega SATEE</h2>
+                        <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de componentes y valorización de inventario.</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                        <Link to="/dashboard" className="btn btn-secondary">Volver</Link>
+                        <button onClick={() => setMostrarFormulario(!mostrarFormulario)} className={mostrarFormulario ? "btn btn-secondary" : "btn btn-primary"}>
+                            {mostrarFormulario ? 'Cancelar Operación' : 'Registrar Nuevo Componente'}
+                        </button>
+                    </div>
+                </div>
             </div>
 
             {mostrarFormulario && (
                 <div className="modern-card" style={{ marginBottom: '40px' }}>
-                    <form onSubmit={manejarEnvio} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                        <input name="nombreRepuesto" placeholder="Nombre" onChange={manejarCambio} required className="form-input" />
-                        <input name="proveedor" placeholder="Proveedor" onChange={manejarCambio} required className="form-input" />
-                        <input type="number" name="precioProveedor" placeholder="Precio Costo" onChange={manejarCambio} required className="form-input" />
-                        <input type="number" name="precioPublico" placeholder="Precio Venta" onChange={manejarCambio} required className="form-input" />
-                        <button type="submit" className="btn btn-success" style={{ gridColumn: 'span 2' }}>Guardar</button>
+                    <h3 style={{ marginTop: 0, marginBottom: '30px', color: '#0f172a', fontSize: '1.3rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '15px' }}>Ficha Técnica de Producto</h3>
+
+                    <form onSubmit={manejarEnvio} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+                        <div className="form-group"><label className="form-label">Denominación del Componente</label><input required type="text" name="nombreRepuesto" value={nuevoRepuesto.nombreRepuesto} onChange={manejarCambio} className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Proveedor</label><input required type="text" name="proveedor" value={nuevoRepuesto.proveedor} onChange={manejarCambio} className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Precio Costo (USD)</label><input required type="number" step="0.01" name="precioProveedor" value={nuevoRepuesto.precioProveedor} onChange={manejarCambio} className="form-input" min="0" /></div>
+                        <div className="form-group"><label className="form-label">Precio Venta Público (USD)</label><input required type="number" step="0.01" name="precioPublico" value={nuevoRepuesto.precioPublico} onChange={manejarCambio} className="form-input" min="0" /></div>
+
+                        <div style={{ gridColumn: '1 / -1', textAlign: 'right', marginTop: '20px', borderTop: '1px solid #f1f5f9', paddingTop: '20px' }}>
+                            <button type="submit" className="btn btn-success">Confirmar Ingreso a Bodega</button>
+                        </div>
                     </form>
                 </div>
             )}
 
-            {cargando ? <div>Cargando...</div> : (
-                <table className="modern-table">
-                    <thead>
-                    <tr><th>COMPONENTE</th><th>PROVEEDOR</th><th>COSTO</th><th>VENTA</th><th>ACCIONES</th></tr>
-                    </thead>
-                    <tbody>
-                    {repuestos.map(r => (
-                        <tr key={r.id}>
-                            <td>{r.nombreRepuesto}</td>
-                            <td>{r.proveedor}</td>
-                            <td>${r.precioProveedor}</td>
-                            <td>${r.precioPublico}</td>
-                            <td><button onClick={() => manejarEliminar(r.id)} className="btn btn-danger">Eliminar</button></td>
+            {cargando ? (
+                <div style={{ textAlign: 'center', padding: '40px', color: '#64748b', fontSize: '1.2rem' }}>Consultando base de datos...</div>
+            ) : (
+                <div className="table-container">
+                    <table className="modern-table">
+                        <thead>
+                        <tr>
+                            <th>COMPONENTE</th>
+                            <th>PROVEEDOR</th>
+                            <th style={{ textAlign: 'right' }}>COSTO</th>
+                            <th style={{ textAlign: 'right' }}>VENTA</th>
+                            <th style={{ textAlign: 'center' }}>ACCIONES</th>
                         </tr>
-                    ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                        {repuestos.map((r) => (
+                            <tr key={r.id}>
+                                <td style={{ fontWeight: '600', color: '#0f172a', fontSize: '1.05rem' }}>{r.nombreRepuesto}</td>
+                                <td>{r.proveedor}</td>
+                                <td style={{ textAlign: 'right', fontWeight: '500', color: '#475569' }}>${parseFloat(r.precioProveedor).toFixed(2)}</td>
+                                <td style={{ textAlign: 'right', fontWeight: '600', fontSize: '1.05rem', color: '#0f172a' }}>${parseFloat(r.precioPublico).toFixed(2)}</td>
+                                <td style={{ textAlign: 'center' }}>
+                                    <button onClick={() => manejarEliminar(r.id)} className="btn btn-danger-outline">Eliminar</button>
+                                </td>
+                            </tr>
+                        ))}
+                        {repuestos.length === 0 && (
+                            <tr><td colSpan="5" style={{ padding: '40px', textAlign: 'center', color: '#64748b', fontSize: '1.1rem' }}>Bodega sin existencias registradas.</td></tr>
+                        )}
+                        </tbody>
+                    </table>
+                </div>
             )}
         </div>
     );
