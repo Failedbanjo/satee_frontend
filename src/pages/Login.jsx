@@ -1,13 +1,13 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Acceso de Autenticación actualizado para JWT usando Cliente API (Axios).
+ * descripción: Acceso de Autenticación con manejo de errores persistente.
  */
 
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import api from '../services/api'; // Cambiado de { API_URL } a 'api'
+import api from '../services/api';
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -20,23 +20,20 @@ const Login = () => {
         e.preventDefault();
         setCargando(true);
         try {
-            // Usamos el cliente 'api' para aprovechar los interceptores
+            // Realizamos la petición usando el cliente Axios
             const respuesta = await api.post('/auth/login', { username, password });
 
-            // Axios devuelve los datos directamente en .data
             const datos = respuesta.data;
 
-            // 1. GUARDAR EL TOKEN JWT (Esencial para las peticiones protegidas)
+            // Guardamos los datos de sesión
             localStorage.setItem('token', datos.token);
-
-            // 2. Guardar datos de sesión del usuario
             localStorage.setItem('usuarioLogueado', datos.username);
             localStorage.setItem('rolUsuario', datos.rol);
 
             navigate('/dashboard');
         } catch (error) {
-            // Capturamos el error específico enviado por el AuthResource.java
-            const mensajeError = error.response?.data?.error || 'No se pudo conectar con el servidor.';
+            // Ahora este mensaje sí se mostrará sin que la página se refresque
+            const mensajeError = error.response?.data?.error || 'Credenciales incorrectas o servidor no disponible.';
 
             Swal.fire({
                 icon: 'error',
