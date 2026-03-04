@@ -1,13 +1,13 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Acceso de Autenticación. Diseño responsivo.
+ * descripción: Acceso de Autenticación actualizado para JWT usando Cliente API (Axios).
  */
 
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import { API_URL } from '../services/api';
+import api from '../services/api'; // Cambiado de { API_URL } a 'api'
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -20,21 +20,30 @@ const Login = () => {
         e.preventDefault();
         setCargando(true);
         try {
-            const respuesta = await fetch(`${API_URL}/auth/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password })
-            });
-            if (respuesta.ok) {
-                const datos = await respuesta.json();
-                localStorage.setItem('usuarioLogueado', datos.username);
-                localStorage.setItem('rolUsuario', datos.rol);
-                navigate('/dashboard');
-            } else {
-                Swal.fire({ icon: 'error', title: 'Autenticación fallida', text: 'Las credenciales ingresadas no son válidas.', confirmButtonColor: '#1e293b' });
-            }
+            // Usamos el cliente 'api' para aprovechar los interceptores
+            const respuesta = await api.post('/auth/login', { username, password });
+
+            // Axios devuelve los datos directamente en .data
+            const datos = respuesta.data;
+
+            // 1. GUARDAR EL TOKEN JWT (Esencial para las peticiones protegidas)
+            localStorage.setItem('token', datos.token);
+
+            // 2. Guardar datos de sesión del usuario
+            localStorage.setItem('usuarioLogueado', datos.username);
+            localStorage.setItem('rolUsuario', datos.rol);
+
+            navigate('/dashboard');
         } catch (error) {
-            Swal.fire({ icon: 'error', title: 'Fallo de conectividad', text: 'Imposible conectar con el servidor. Verifique la red.', confirmButtonColor: '#1e293b' });
+            // Capturamos el error específico enviado por el AuthResource.java
+            const mensajeError = error.response?.data?.error || 'No se pudo conectar con el servidor.';
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Acceso Denegado',
+                text: mensajeError,
+                confirmButtonColor: '#1e293b'
+            });
         } finally {
             setCargando(false);
         }
@@ -59,7 +68,13 @@ const Login = () => {
                     <form onSubmit={manejarLogin}>
                         <div className="form-group">
                             <label className="form-label">Nombre de Usuario</label>
-                            <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required className="form-input" />
+                            <input
+                                type="text"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                required
+                                className="form-input"
+                            />
                         </div>
                         <div className="form-group" style={{ marginBottom: '40px' }}>
                             <label className="form-label">Contraseña</label>
@@ -75,14 +90,40 @@ const Login = () => {
                                 <button
                                     type="button"
                                     onClick={togglePassword}
-                                    style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', fontWeight: '600', color: '#64748b' }}
+                                    style={{
+                                        position: 'absolute',
+                                        right: '10px',
+                                        top: '50%',
+                                        transform: 'translateY(-50%)',
+                                        background: 'none',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        fontSize: '0.85rem',
+                                        fontWeight: '600',
+                                        color: '#64748b'
+                                    }}
                                 >
                                     {mostrarPassword ? 'Ocultar' : 'Ver'}
                                 </button>
                             </div>
                         </div>
 
-                        <button type="submit" disabled={cargando} className="btn btn-primary" style={{ width: '100%', padding: '16px', fontSize: '1.1rem', backgroundColor: cargando ? '#94a3b8' : '#2563eb', cursor: cargando ? 'not-allowed' : 'pointer' }}>
+                        <button
+                            type="submit"
+                            disabled={cargando}
+                            className="btn btn-primary"
+                            style={{
+                                width: '100%',
+                                padding: '16px',
+                                fontSize: '1.1rem',
+                                backgroundColor: cargando ? '#94a3b8' : '#2563eb',
+                                cursor: cargando ? 'not-allowed' : 'pointer',
+                                border: 'none',
+                                borderRadius: '8px',
+                                color: 'white',
+                                fontWeight: 'bold'
+                            }}
+                        >
                             {cargando ? 'Verificando datos...' : 'Acceder al Sistema'}
                         </button>
 
