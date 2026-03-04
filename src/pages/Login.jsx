@@ -23,9 +23,10 @@ const Login = () => {
             const respuesta = await api.post('/auth/login', { username, password });
             const datos = respuesta.data;
 
-            localStorage.setItem('token', datos.token);
-            localStorage.setItem('usuarioLogueado', datos.username);
-            localStorage.setItem('rolUsuario', datos.rol);
+            // Cambio a sessionStorage para que se borre al cerrar la pestaña
+            sessionStorage.setItem('token', datos.token);
+            sessionStorage.setItem('usuarioLogueado', datos.username);
+            sessionStorage.setItem('rolUsuario', datos.rol);
 
             navigate('/dashboard');
         } catch (error) {
@@ -46,7 +47,7 @@ const Login = () => {
     return (
         <div className="login-layout">
             <div className="login-left">
-                <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', letterSpacing: '2px', fontWeight: '700' }}>SATEE ERP</h1>
+                <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', letterSpacing: '2px', fontWeight: '700' }}>SATEE</h1>
                 <p style={{ fontSize: '1.2rem', color: '#94a3b8', textAlign: 'center', maxWidth: '450px', lineHeight: '1.6' }}>
                     Sistema Integrado de Administración Técnica y Operativa.
                 </p>
@@ -55,7 +56,7 @@ const Login = () => {
             <div className="login-right">
                 <div style={{ width: '100%', maxWidth: '420px' }}>
                     <h2 style={{ color: '#0f172a', marginBottom: '10px', fontSize: '2rem', fontWeight: '700' }}>Iniciar Sesión</h2>
-                    <p style={{ color: '#64748b', marginBottom: '40px', fontSize: '1.05rem' }}>Ingrese sus credenciales de acceso institucional.</p>
+                    <p style={{ color: '#64748b', marginBottom: '40px', fontSize: '1.05rem' }}>Ingrese sus credenciales.</p>
 
                     <form onSubmit={manejarLogin}>
                         <div className="form-group">

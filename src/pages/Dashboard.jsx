@@ -8,12 +8,15 @@ import { useNavigate, Link } from 'react-router-dom';
 
 const Dashboard = () => {
     const navigate = useNavigate();
-    const usuario = localStorage.getItem('usuarioLogueado') || 'Usuario';
-    const rol = localStorage.getItem('rolUsuario') || 'Sin Rol';
+
+    // Leemos de sessionStorage
+    const usuario = sessionStorage.getItem('usuarioLogueado') || 'Usuario';
+    const rol = sessionStorage.getItem('rolUsuario') || 'Sin Rol';
 
     const handleLogout = (e) => {
         e.preventDefault();
-        localStorage.clear();
+        // Limpiamos sessionStorage al salir
+        sessionStorage.clear();
         navigate('/login');
     };
 

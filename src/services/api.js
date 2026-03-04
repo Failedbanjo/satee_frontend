@@ -18,7 +18,8 @@ const api = axios.create({
 // Interceptor de Petición (Envío de Token)
 api.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('token');
+        // Obtenemos el token de sessionStorage
+        const token = sessionStorage.getItem('token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
@@ -31,15 +32,14 @@ api.interceptors.request.use(
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        // Si el backend devuelve 401 (No autorizado)
         if (error.response && error.response.status === 401) {
 
-            // Verificamos si la petición que falló NO es el login
             const esLogin = error.config.url.includes('/auth/login');
 
             if (!esLogin) {
                 console.warn("Sesión expirada. Limpiando y redirigiendo...");
-                localStorage.clear();
+                // Limpiamos sessionStorage al detectar error 401
+                sessionStorage.clear();
                 window.location.href = '/login';
             }
         }

@@ -45,8 +45,7 @@ const RegistroEquipo = () => {
         <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto', boxSizing: 'border-box' }}>
             <div className="modern-card">
                 <div style={{ marginBottom: '40px', textAlign: 'center' }}>
-                    <h2 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '2rem' }}>Registro de Orden Técnica</h2>
-                    <p style={{ color: '#64748b', margin: 0, fontSize: '1.1rem' }}>Fase inicial: Recepción de dispositivo e identificación del cliente</p>
+                    <h2 style={{ color: '#0f172a', margin: '0 0 10px 0', fontSize: '2rem' }}>Registro de Orden</h2>
                 </div>
 
                 <form onSubmit={manejarEnvio}>
