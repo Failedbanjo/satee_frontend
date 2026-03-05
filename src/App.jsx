@@ -2,7 +2,7 @@
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 01/03/2026
  * descripción: Archivo principal de rutas de SATEE Frontend.
- * Gestiona la navegación entre todos los módulos del sistema.
+ * Gestiona la navegación entre todos los módulos del sistema con validación de seguridad.
  */
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
@@ -16,6 +16,19 @@ import Reparaciones from './pages/Reparaciones';
 import Inventario from './pages/Inventario';
 import Empleados from './pages/Empleados';
 
+//Verifica si hay sesión antes de mostrar un componente
+const RutaProtegida = ({ children }) => {
+    const token = sessionStorage.getItem('token');
+
+    // Si no hay token en sessionStorage, lo devuelve al login
+    if (!token) {
+        return <Navigate to="/login" replace />;
+    }
+
+    // Si todo está bien, lo deja pasar a la vista solicitada
+    return children;
+};
+
 function App() {
     return (
         <BrowserRouter>
@@ -26,14 +39,16 @@ function App() {
                 <Route path="/recuperar" element={<RecuperarPassword />} />
 
                 {/* --- Rutas Privadas / Módulos --- */}
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/registro-equipo" element={<RegistroEquipo />} />
-                <Route path="/facturacion" element={<Facturacion />} />
-                <Route path="/cambiar-password" element={<CambiarPassword />} />
-                <Route path="/reparaciones" element={<Reparaciones />} />
-                <Route path="/inventario" element={<Inventario />} />
-                <Route path="/empleados" element={<Empleados />} />
+                {/* Cada vista privada ahora está protegida por RutaProtegida */}
+                <Route path="/dashboard" element={<RutaProtegida><Dashboard /></RutaProtegida>} />
+                <Route path="/registro-equipo" element={<RutaProtegida><RegistroEquipo /></RutaProtegida>} />
+                <Route path="/facturacion" element={<RutaProtegida><Facturacion /></RutaProtegida>} />
+                <Route path="/cambiar-password" element={<RutaProtegida><CambiarPassword /></RutaProtegida>} />
+                <Route path="/reparaciones" element={<RutaProtegida><Reparaciones /></RutaProtegida>} />
+                <Route path="/inventario" element={<RutaProtegida><Inventario /></RutaProtegida>} />
+                <Route path="/empleados" element={<RutaProtegida><Empleados /></RutaProtegida>} />
 
+                {/* Ruta por defecto para URLs no encontradas */}
                 <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
         </BrowserRouter>
