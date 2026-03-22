@@ -1,7 +1,8 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Centro de Control Operativo blindado con JWT. Diseño responsivo.
+ * descripción: Centro de Control Operativo blindado con JWT y conexión al Inventario.
+ * Diseño responsivo.
  */
 
 import { useState, useEffect } from 'react';
@@ -15,9 +16,11 @@ const Reparaciones = () => {
     const [equipoSeleccionado, setEquipoSeleccionado] = useState(null);
     const [busqueda, setBusqueda] = useState('');
     const [searchParams] = useSearchParams();
+
     const modo = searchParams.get('modo') || 'personal';
-    const tecnico = localStorage.getItem('usuarioLogueado') || '';
-    const rol = localStorage.getItem('rolUsuario') || '';
+    const tecnico = sessionStorage.getItem('usuarioLogueado') || '';
+    const rol = sessionStorage.getItem('rolUsuario') || '';
+
     const tituloVista = modo === 'global' ? 'Monitorización General (Admin)' : 'Gestión de Asignaciones Personales';
 
     const cargarReparaciones = async (termino = '') => {
@@ -48,22 +51,85 @@ const Reparaciones = () => {
 
     const guardarDiagnostico = async (e) => {
         e.preventDefault();
+
+        let idRepuesto = null;
+        let cantidad = 0;
+
+        // CORRECCIÓN: Ahora validamos contra 'REPARADO' (El estado real de la BD)
+        if (equipoSeleccionado.estado === 'REPARADO') {
+            try {
+                const resInv = await api.get('/inventario');
+                const repuestosDisponibles = resInv.data.filter(item => item.stock > 0);
+
+                let opcionesHTML = `<select id="swal-repuesto" class="swal2-select" style="width: 100%; margin-bottom: 15px; font-size: 0.95rem;">
+                                        <option value="">No se usaron repuestos físicos (Solo servicio)</option>`;
+
+                repuestosDisponibles.forEach(item => {
+                    opcionesHTML += `<option value="${item.id}">${item.nombreRepuesto} (Stock: ${item.stock}) - $${item.precioPublico}</option>`;
+                });
+                opcionesHTML += `</select>`;
+                opcionesHTML += `<input id="swal-cantidad" type="number" min="1" value="1" class="swal2-input" placeholder="Cantidad de unidades usadas" style="width: 100%; box-sizing: border-box; font-size: 0.95rem;">`;
+
+                const result = await Swal.fire({
+                    title: 'Confirmar Materiales',
+                    html: `
+                        <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px; text-align: left;">
+                            Si utilizó un repuesto, selecciónelo para descontarlo de la bodega de forma automática:
+                        </p>
+                        ${opcionesHTML}
+                    `,
+                    showCancelButton: true,
+                    confirmButtonText: 'Finalizar Orden y Descontar',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonColor: '#059669',
+                    customClass: { popup: 'modern-card' },
+                    preConfirm: () => {
+                        return {
+                            repuesto: document.getElementById('swal-repuesto').value,
+                            cant: document.getElementById('swal-cantidad').value
+                        }
+                    }
+                });
+
+                if (!result.isConfirmed) return;
+
+                idRepuesto = result.value.repuesto ? parseInt(result.value.repuesto) : null;
+                cantidad = result.value.cant ? parseInt(result.value.cant) : 0;
+
+            } catch (error) {
+                Swal.fire('Error', 'No se pudo cargar el inventario.', 'error');
+                return;
+            }
+        }
+
         try {
-            await api.put(`/equipos/${equipoSeleccionado.id}/diagnostico`, equipoSeleccionado);
-            Swal.fire({ title: 'Éxito', text: 'Expediente actualizado en el sistema.', icon: 'success', timer: 2000, showConfirmButton: false });
+            await api.put(`/equipos/${equipoSeleccionado.id}/diagnostico`, {
+                equipo: equipoSeleccionado,
+                idRepuesto: idRepuesto,
+                cantidad: cantidad
+            });
+
+            Swal.fire({ title: 'Éxito', text: 'Expediente y bodega actualizados.', icon: 'success', timer: 2000, showConfirmButton: false });
             setEquipoSeleccionado(null);
             cargarReparaciones();
         } catch (error) {
             const msg = error.response?.data?.error || 'No se pudo registrar el diagnóstico.';
-            Swal.fire('Error', msg, 'error');
+            Swal.fire('Error de validación', msg, 'error');
         }
     };
 
     const getBadgeStyle = (estado) => {
         const base = { padding: '6px 12px', borderRadius: '4px', fontSize: '0.85rem', fontWeight: '700', display: 'inline-block' };
-        if (estado === 'REPARADO' || estado === 'Listo') return { ...base, background: '#dcfce7', color: '#166534' };
-        if (estado === 'En Proceso' || estado === 'En Revisión') return { ...base, background: '#dbeafe', color: '#1e40af' };
+        if (estado === 'REPARADO' || estado === 'ENTREGADO') return { ...base, background: '#dcfce7', color: '#166534' };
+        if (estado === 'EN REPARACION') return { ...base, background: '#dbeafe', color: '#1e40af' };
         return { ...base, background: '#fef3c7', color: '#b45309' };
+    };
+
+    const traducirEstado = (estadoDB) => {
+        if (estadoDB === 'INGRESADO') return 'Pendiente';
+        if (estadoDB === 'EN REPARACION') return 'En Revisión';
+        if (estadoDB === 'REPARADO') return 'Listo / Facturar';
+        return estadoDB;
     };
 
     return (
@@ -108,10 +174,10 @@ const Reparaciones = () => {
                                     <div style={{ fontWeight: '600', color: '#0f172a', fontSize: '1.05rem' }}>{eq.tipoEquipo} {eq.marca}</div>
                                 </td>
                                 <td style={{ textAlign: 'center' }}>
-                                    <span style={getBadgeStyle(eq.estado)}>{eq.estado}</span>
+                                    <span style={getBadgeStyle(eq.estado)}>{traducirEstado(eq.estado)}</span>
                                 </td>
                                 <td style={{ textAlign: 'center' }}>
-                                    {eq.estado !== 'Listo' && eq.estado !== 'REPARADO' ? (
+                                    {eq.estado !== 'REPARADO' && eq.estado !== 'ENTREGADO' ? (
                                         <button onClick={() => setEquipoSeleccionado(eq)} className="btn" style={{ background: 'transparent', color: '#2563eb', border: '1px solid #bfdbfe' }}>Actualizar</button>
                                     ) : (
                                         <span style={{ color: '#059669', fontSize: '0.95rem', fontWeight: '600', display: 'inline-block' }}>Completado</span>
@@ -152,15 +218,16 @@ const Reparaciones = () => {
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', marginBottom: '40px' }}>
                                 <div>
-                                    <label className="form-label">Valorizaciones (Subtotal USD)</label>
+                                    <label className="form-label">Valorizaciones (Mano de Obra USD)</label>
                                     <input type="number" step="0.01" className="form-input" value={equipoSeleccionado.costoAproximado} onChange={(e) => setEquipoSeleccionado({...equipoSeleccionado, costoAproximado: parseFloat(e.target.value)})} />
                                 </div>
                                 <div>
                                     <label className="form-label">Transición de Estado Operativo</label>
+                                    {/* CORRECCIÓN: Opciones mapeadas a los estados reales de la BD */}
                                     <select className="form-input" value={equipoSeleccionado.estado} onChange={(e) => setEquipoSeleccionado({...equipoSeleccionado, estado: e.target.value})}>
-                                        <option value="Pendiente">Pendiente de Revisión (Cola)</option>
-                                        <option value="En Revisión">Intervención en Progreso (Mesa de trabajo)</option>
-                                        <option value="Listo">LISTO (Transferir a Módulo de Facturación)</option>
+                                        <option value="INGRESADO">Pendiente de Revisión (Cola)</option>
+                                        <option value="EN REPARACION">Intervención en Progreso (Mesa de trabajo)</option>
+                                        <option value="REPARADO">LISTO (Transferir a Módulo de Facturación)</option>
                                     </select>
                                 </div>
                             </div>

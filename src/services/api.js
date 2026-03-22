@@ -6,6 +6,7 @@
  */
 import axios from 'axios';
 
+//export const API_URL = 'http://localhost:8080/satee_backend-1.0-SNAPSHOT/api'; // Usa esta para pruebas
 export const API_URL = 'https://satee-backend.onrender.com/satee_backend-1.0-SNAPSHOT/api';
 
 const api = axios.create({

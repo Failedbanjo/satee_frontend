@@ -1,7 +1,8 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
  * fecha: 03/03/2026
- * descripción: Control de Inventario blindado con JWT y validaciones de margen. Diseño responsivo.
+ * descripción: Control de Inventario blindado con JWT y gestión de existencias (Stock).
+ * Diseño responsivo.
  */
 
 import { useState, useEffect } from 'react';
@@ -14,8 +15,9 @@ const Inventario = () => {
     const [cargando, setCargando] = useState(true);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
+    // Se agregó 'stock' al estado inicial
     const [nuevoRepuesto, setNuevoRepuesto] = useState({
-        nombreRepuesto: '', proveedor: '', precioProveedor: 0, precioPublico: 0
+        nombreRepuesto: '', proveedor: '', precioProveedor: 0, precioPublico: 0, stock: 0
     });
 
     const cargarInventario = async () => {
@@ -37,7 +39,7 @@ const Inventario = () => {
             Swal.fire('Éxito', 'Componente registrado correctamente.', 'success');
             setMostrarFormulario(false);
             cargarInventario();
-            setNuevoRepuesto({ nombreRepuesto: '', proveedor: '', precioProveedor: 0, precioPublico: 0 });
+            setNuevoRepuesto({ nombreRepuesto: '', proveedor: '', precioProveedor: 0, precioPublico: 0, stock: 0 });
         } catch (error) {
             const msg = error.response?.data?.error || 'Error al guardar';
             Swal.fire('Validación', msg, 'warning');
@@ -81,7 +83,7 @@ const Inventario = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
                     <div>
                         <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.8rem' }}>Maestro de Bodega SATEE</h2>
-                        <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de componentes y valorización de inventario.</p>
+                        <p style={{ margin: '5px 0 0 0', color: '#64748b' }}>Gestión de componentes, existencias y valorización.</p>
                     </div>
                     <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                         <Link to="/dashboard" className="btn btn-secondary">Volver</Link>
@@ -96,9 +98,13 @@ const Inventario = () => {
                 <div className="modern-card" style={{ marginBottom: '40px' }}>
                     <h3 style={{ marginTop: 0, marginBottom: '30px', color: '#0f172a', fontSize: '1.3rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '15px' }}>Ficha Técnica de Producto</h3>
 
-                    <form onSubmit={manejarEnvio} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-                        <div className="form-group"><label className="form-label">Denominación del Componente</label><input required type="text" name="nombreRepuesto" value={nuevoRepuesto.nombreRepuesto} onChange={manejarCambio} className="form-input" /></div>
+                    <form onSubmit={manejarEnvio} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>
+                        <div className="form-group" style={{ gridColumn: '1 / -1' }}><label className="form-label">Denominación del Componente</label><input required type="text" name="nombreRepuesto" value={nuevoRepuesto.nombreRepuesto} onChange={manejarCambio} className="form-input" /></div>
                         <div className="form-group"><label className="form-label">Proveedor</label><input required type="text" name="proveedor" value={nuevoRepuesto.proveedor} onChange={manejarCambio} className="form-input" /></div>
+
+                        {/* Nuevo campo de Stock */}
+                        <div className="form-group"><label className="form-label">Stock Inicial (Unidades)</label><input required type="number" name="stock" value={nuevoRepuesto.stock} onChange={manejarCambio} className="form-input" min="0" /></div>
+
                         <div className="form-group"><label className="form-label">Precio Costo (USD)</label><input required type="number" step="0.01" name="precioProveedor" value={nuevoRepuesto.precioProveedor} onChange={manejarCambio} className="form-input" min="0" /></div>
                         <div className="form-group"><label className="form-label">Precio Venta Público (USD)</label><input required type="number" step="0.01" name="precioPublico" value={nuevoRepuesto.precioPublico} onChange={manejarCambio} className="form-input" min="0" /></div>
 
@@ -118,7 +124,7 @@ const Inventario = () => {
                         <tr>
                             <th>COMPONENTE</th>
                             <th>PROVEEDOR</th>
-                            <th style={{ textAlign: 'right' }}>COSTO</th>
+                            <th style={{ textAlign: 'center' }}>STOCK</th>
                             <th style={{ textAlign: 'right' }}>VENTA</th>
                             <th style={{ textAlign: 'center' }}>ACCIONES</th>
                         </tr>
@@ -128,7 +134,9 @@ const Inventario = () => {
                             <tr key={r.id}>
                                 <td style={{ fontWeight: '600', color: '#0f172a', fontSize: '1.05rem' }}>{r.nombreRepuesto}</td>
                                 <td>{r.proveedor}</td>
-                                <td style={{ textAlign: 'right', fontWeight: '500', color: '#475569' }}>${parseFloat(r.precioProveedor).toFixed(2)}</td>
+                                <td style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '1.1rem', color: r.stock > 0 ? '#059669' : '#dc2626' }}>
+                                    {r.stock} {r.stock === 0 && <span style={{fontSize: '0.8rem', display: 'block'}}>Agotado</span>}
+                                </td>
                                 <td style={{ textAlign: 'right', fontWeight: '600', fontSize: '1.05rem', color: '#0f172a' }}>${parseFloat(r.precioPublico).toFixed(2)}</td>
                                 <td style={{ textAlign: 'center' }}>
                                     <button onClick={() => manejarEliminar(r.id)} className="btn btn-danger-outline">Eliminar</button>
