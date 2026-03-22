@@ -1,8 +1,9 @@
 /**
  * autor: Alexis Jair Patiño Cisneros
- * fecha: 01/03/2026
+ * fecha: 03/03/2026
  * descripción: Archivo principal de rutas de SATEE Frontend.
- * Gestiona la navegación entre todos los módulos del sistema con validación de seguridad.
+ * Gestiona la navegación entre todos los módulos del sistema con validación de seguridad,
+ * incluyendo el nuevo módulo gerencial de auditoría de inventario.
  */
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
@@ -15,8 +16,9 @@ import CambiarPassword from './pages/CambiarPassword';
 import Reparaciones from './pages/Reparaciones';
 import Inventario from './pages/Inventario';
 import Empleados from './pages/Empleados';
+import AuditoriaInventario from './pages/AuditoriaInventario';
 
-//Verifica si hay sesión antes de mostrar un componente
+// Verifica si hay sesión antes de mostrar un componente
 const RutaProtegida = ({ children }) => {
     const token = sessionStorage.getItem('token');
 
@@ -47,6 +49,9 @@ function App() {
                 <Route path="/reparaciones" element={<RutaProtegida><Reparaciones /></RutaProtegida>} />
                 <Route path="/inventario" element={<RutaProtegida><Inventario /></RutaProtegida>} />
                 <Route path="/empleados" element={<RutaProtegida><Empleados /></RutaProtegida>} />
+
+                {/* NUEVA RUTA: Auditoría de consumo de materiales */}
+                <Route path="/auditoria" element={<RutaProtegida><AuditoriaInventario /></RutaProtegida>} />
 
                 {/* Ruta por defecto para URLs no encontradas */}
                 <Route path="*" element={<Navigate to="/login" replace />} />
