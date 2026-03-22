@@ -52,7 +52,7 @@ const Dashboard = () => {
                             <Link to="/inventario" style={estilos.navItem}>Inventario</Link>
                             <Link to="/empleados" style={estilos.navItem}>Personal</Link>
                             {/* ENLACE AL NUEVO MÓDULO */}
-                            <Link to="/auditoria" style={estilos.navItem}>Auditoría de Materiales</Link>
+                            <Link to="/auditoria" style={estilos.navItem}>Historial de Repuestos</Link>
                         </>
                     )}
                 </div>
@@ -106,7 +106,7 @@ const Dashboard = () => {
 
                             <Link to="/auditoria" className="modern-card card-hover" style={{ borderTop: '4px solid #dc2626', textDecoration: 'none', color: 'inherit' }}>
                                 <h3 style={{ margin: '0 0 8px 0', fontSize: '1.15rem' }}>Auditoría</h3>
-                                <p style={{ margin: 0, color: '#64748b' }}>Fiscalización de salidas de repuestos.</p>
+                                <p style={{ margin: 0, color: '#64748b' }}>Historial de salidas de repuestos.</p>
                             </Link>
                         </>
                     )}
