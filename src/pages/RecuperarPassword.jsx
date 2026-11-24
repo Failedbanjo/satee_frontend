@@ -18,7 +18,7 @@ const RecuperarPassword = () => {
         e.preventDefault();
         setCargando(true);
         try {
-            const respuesta = await api.post('/usuarios/recuperar-password', { correo });
+            const respuesta = await api.post('/auth/recuperar', { correo });
             Swal.fire({
                 icon: 'success',
                 title: 'Solicitud Procesada',

@@ -11,7 +11,7 @@ import api from '../services/api';
 
 const CambiarPassword = () => {
     const navigate = useNavigate();
-    const usuario = localStorage.getItem('usuarioLogueado') || '';
+    const usuario = sessionStorage.getItem('usuarioLogueado') || '';
 
     const [claves, setClaves] = useState({ passActual: '', passNueva: '', passConfirma: '' });
     const [verActual, setVerActual] = useState(false);

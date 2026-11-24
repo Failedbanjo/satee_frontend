@@ -83,6 +83,26 @@ const Facturacion = () => {
         }, 500);
     };
 
+    const marcarEntregado = async (equipo) => {
+        const confirmar = await Swal.fire({
+            title: `¿Entregar orden #${String(equipo.id).padStart(5, '0')}?`,
+            text: 'El equipo saldrá de la lista de cobros pendientes.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#059669',
+            confirmButtonText: 'Confirmar entrega',
+            cancelButtonText: 'Cancelar'
+        });
+        if (!confirmar.isConfirmed) return;
+        try {
+            await api.put(`/facturacion/${equipo.id}/entregar`);
+            Swal.fire('Orden cerrada', 'El equipo fue marcado como entregado.', 'success');
+            cargarEquiposListos();
+        } catch (error) {
+            Swal.fire('Error', error.response?.data?.error || 'No se pudo cerrar la orden.', 'error');
+        }
+    };
+
     const procesarFactura = async (equipo) => {
         let repuestosHtml = '';
         let repuestosImpresion = '';
@@ -161,7 +181,7 @@ const Facturacion = () => {
 
                 try {
                     Swal.fire({ title: 'Procesando envío...', text: 'Por favor espere.', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-                    await api.post(`/facturacion/${equipo.id}/enviar-correo?correo=${correo}`);
+                    await api.post(`/facturacion/${equipo.id}/enviar-correo`, null, { params: { correo } });
                     Swal.fire('Comprobante Enviado', `La factura ha sido enviada con éxito a ${correo}`, 'success');
                 } catch (error) {
                     Swal.fire('Error de red', 'Fallo al procesar el envío del comprobante.', 'error');
@@ -208,6 +228,9 @@ const Facturacion = () => {
                                 <td style={{ textAlign: 'center' }}>
                                     <button onClick={() => procesarFactura(eq)} className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '0.95rem' }}>
                                         Procesar Cobro
+                                    </button>
+                                    <button onClick={() => marcarEntregado(eq)} className="btn btn-success" style={{ padding: '8px 16px', fontSize: '0.95rem', marginLeft: '8px' }}>
+                                        Entregar
                                     </button>
                                 </td>
                             </tr>

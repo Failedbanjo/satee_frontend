@@ -18,7 +18,7 @@ const Empleados = () => {
     const [nuevoEmpleado, setNuevoEmpleado] = useState({
         nombres: '', apellidos: '', cedula: '', telefono: '', correo: '',
         diasTrabajo: '', horasTrabajo: '', sucursal: 'Sucursal Principal',
-        rol: 'SOPORTE', username: '', password: ''
+        rol: 'TECNICO', username: '', password: ''
     });
 
     const cargarEmpleados = async () => {
@@ -43,7 +43,7 @@ const Empleados = () => {
             setNuevoEmpleado({
                 nombres: '', apellidos: '', cedula: '', telefono: '', correo: '',
                 diasTrabajo: '', horasTrabajo: '', sucursal: 'Sucursal Principal',
-                rol: 'SOPORTE', username: '', password: ''
+                rol: 'TECNICO', username: '', password: ''
             });
         } catch (error) {
             const errorData = error.response?.data?.error || 'No se pudo registrar';
@@ -117,8 +117,8 @@ const Empleados = () => {
                             <div className="form-group">
                                 <label className="form-label">Cargo asignado</label>
                                 <select name="rol" value={nuevoEmpleado.rol} onChange={manejarCambio} className="form-input">
-                                    <option value="SOPORTE">Soporte Técnico</option>
-                                    <option value="TICS">Especialista TI</option>
+                                    <option value="TECNICO">Técnico de Soporte</option>
+                                    <option value="PROPIETARIO">Propietario / Administrador</option>
                                 </select>
                             </div>
                             <div className="form-group"><label className="form-label">Jornada</label><input required type="text" name="diasTrabajo" value={nuevoEmpleado.diasTrabajo} onChange={manejarCambio} className="form-input" placeholder="Lunes a Viernes" /></div>

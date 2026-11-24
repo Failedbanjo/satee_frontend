@@ -16,7 +16,7 @@ const RegistroEquipo = () => {
     const [inventario, setInventario] = useState([]);
 
     const [equipo, setEquipo] = useState({
-        nombresCliente: '', apellidosCliente: '', cedulaCliente: '', telefonoCliente: '',
+        nombresCliente: '', apellidosCliente: '', cedulaCliente: '', telefonoCliente: '', correoCliente: '',
         tipoEquipo: '', marca: '', modelo: '', serie: '', problemaReportado: '',
         tecnicoAsignado: sessionStorage.getItem('usuarioLogueado') || ''
     });
@@ -123,6 +123,7 @@ const RegistroEquipo = () => {
                         <div className="form-group"><label className="form-label">Apellidos Completos</label><input type="text" name="apellidosCliente" value={equipo.apellidosCliente} onChange={manejarCambio} required className="form-input" /></div>
                         <div className="form-group"><label className="form-label">Documento (CI/RUC)</label><input type="text" name="cedulaCliente" value={equipo.cedulaCliente} onChange={manejarCambio} required maxLength="10" className="form-input" /></div>
                         <div className="form-group"><label className="form-label">Teléfono de Contacto</label><input type="text" name="telefonoCliente" value={equipo.telefonoCliente} onChange={manejarCambio} required className="form-input" /></div>
+                        <div className="form-group"><label className="form-label">Correo (Opcional)</label><input type="email" name="correoCliente" value={equipo.correoCliente} onChange={manejarCambio} className="form-input" placeholder="cliente@correo.com" /></div>
                     </div>
 
                     {modo === 'reparacion' && (
